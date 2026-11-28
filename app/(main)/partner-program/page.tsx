@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  ArrowRight,
   BadgeCheck,
   Boxes,
   CircleDollarSign,
@@ -8,8 +9,10 @@ import {
   FileCheck2,
   Handshake,
   PackageCheck,
+  PlugZap,
   RefreshCw,
   ShieldCheck,
+  Sparkles,
   Store,
   Truck,
   Users,
@@ -84,9 +87,30 @@ const terms = [
   },
 ];
 
+const storixoPerks = [
+  {
+    icon: Store,
+    title: "Your own branded store",
+    text: "Launch a storefront under your brand and list Elvarra products.",
+  },
+  {
+    icon: PlugZap,
+    title: "Connected to Elvarra",
+    text: "Storixo orders are sent to Elvarra for packing and dispatch.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Stock stays in sync",
+    text: "Inventory updates are pushed to your store automatically.",
+  },
+];
+
 export default function PartnerProgramPage() {
   const whatsappUrl = getResaleWhatsAppUrl(
     "Hi Elvarra, I reviewed the general partner terms and I'm interested in the reseller/dropshipping program. Please share the next steps.",
+  );
+  const storixoWhatsappUrl = getResaleWhatsAppUrl(
+    "Hi Elvarra, I'm interested in selling Elvarra products through a Storixo store. Please share how to get connected.",
   );
 
   return (
@@ -142,6 +166,75 @@ export default function PartnerProgramPage() {
             </article>
           ))}
         </section>
+
+        <aside
+          aria-labelledby="storixo-ad-title"
+          className="relative mt-10 overflow-hidden rounded-[2rem] border border-violet-400/25 bg-gradient-to-br from-violet-500/[0.12] via-slate-950/90 to-cyan-500/[0.08] p-6 sm:p-8"
+        >
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-violet-500/20 blur-3xl" />
+          <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-violet-200">
+                <Sparkles className="h-3.5 w-3.5" /> Featured sales channel
+              </div>
+              <h2
+                id="storixo-ad-title"
+                className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+              >
+                Sell Elvarra on your own{" "}
+                <span className="bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text text-transparent">
+                  Storixo
+                </span>{" "}
+                store
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
+                Run your own branded online store with Storixo and connect it to
+                your Elvarra partner account. Orders from your store reach
+                Elvarra for fulfilment, and stock updates flow back so your
+                listings stay in sync.
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={storixoWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-violet-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-violet-300"
+                >
+                  Ask about Storixo <ArrowRight className="h-4 w-4" />
+                </a>
+                <Link
+                  href="/contact?topic=resale"
+                  className="inline-flex items-center justify-center rounded-2xl border border-violet-400/30 bg-violet-500/10 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:border-violet-300/50 hover:bg-violet-500/15"
+                >
+                  Contact Trade Support
+                </Link>
+              </div>
+            </div>
+
+            <ul className="grid gap-3">
+              {storixoPerks.map(({ icon: Icon, title, text }) => (
+                <li
+                  key={title}
+                  className="flex items-start gap-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-4"
+                >
+                  <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-violet-400/25 bg-violet-500/10 text-violet-200">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-white">{title}</div>
+                    <p className="mt-0.5 text-xs leading-5 text-slate-400">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="relative mt-6 text-[11px] leading-5 text-slate-500">
+            Storixo connection is available to approved partners and is
+            activated on request. Connection details are shown securely inside
+            your Elvarra account.
+          </p>
+        </aside>
 
         <section className="mt-10 overflow-hidden rounded-[2rem] border border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.08] via-slate-950/85 to-cyan-500/[0.06] p-6 sm:p-8">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
