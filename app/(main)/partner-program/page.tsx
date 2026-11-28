@@ -196,19 +196,21 @@ export default function PartnerProgramPage() {
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
+                  href="https://www.storixo.com"
+                  target="_blank"
+                  rel="noopener sponsored"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-violet-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-violet-300"
+                >
+                  Visit www.storixo.com <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
                   href={storixoWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-violet-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-violet-300"
-                >
-                  Ask about Storixo <ArrowRight className="h-4 w-4" />
-                </a>
-                <Link
-                  href="/contact?topic=resale"
                   className="inline-flex items-center justify-center rounded-2xl border border-violet-400/30 bg-violet-500/10 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:border-violet-300/50 hover:bg-violet-500/15"
                 >
-                  Contact Trade Support
-                </Link>
+                  Ask about Storixo
+                </a>
               </div>
             </div>
 
